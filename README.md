@@ -187,7 +187,7 @@ module.exports = {
 
 ## Engines
 
-`options.engine` selects the JavaScript engine of the Bare Kit build the app ships. Everything apart from `v8` is experimental.
+`options.engine` selects the JavaScript engine of the Bare Kit build the app ships. `quickjs` is experimental.
 
 | Engine | Language | Notes |
 | --- | --- | --- |
@@ -402,7 +402,7 @@ module.exports = {
     targets: ["android-arm64", "android-x64"],
 
     // JavaScript engine of the Bare Kit build the app ships (default: 'v8').
-    // Experimental: 'javascriptcore' (swift only), 'quickjs' (kotlin only).
+    // 'javascriptcore' (swift only). Experimental: 'quickjs' (kotlin only).
     engine: "v8",
 
     // Convert ESM to CJS while packing. Default: false with 'v8', true

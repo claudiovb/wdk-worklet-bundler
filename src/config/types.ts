@@ -116,8 +116,8 @@ export interface WdkBundleConfig {
      *  Defaults to false with 'v8' and to true with the other engines;
      *  'javascriptcore' refuses false. */
     convertEsmToCjs?: boolean
-    /** JavaScript engine of the Bare Kit build the app ships. Experimental
-     *  apart from 'v8': 'javascriptcore' only with 'swift', 'quickjs' only
+    /** JavaScript engine of the Bare Kit build the app ships:
+     *  'javascriptcore' only with 'swift', 'quickjs' (experimental) only
      *  with 'kotlin'. An app can only include one engine. Defaults to 'v8'. */
     engine?: 'v8' | 'javascriptcore' | 'quickjs'
     /** Largest frame the worklet accepts over 'bare-rpc', in bytes; a larger
