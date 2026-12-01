@@ -207,16 +207,15 @@ describe('Code Generators', () => {
       expect(content).not.toContain('BareKit')
     })
 
-    it('should generate the same entry for both transports, apart from the timestamp line', async () => {
-      const withoutTimestamp = (content: string): string => content.replace(/^\/\/ Generated at: .*\n/m, '')
+    it('should generate the same entry for both transports, with no timestamp in it', async () => {
       const bareRpcDir = path.join(tempDir, 'bare-rpc')
       const hrpcDir = path.join(tempDir, 'hrpc')
 
       const bareRpc = fs.readFileSync(await generateEntryPoint(createMockConfig({ transport: 'bare-rpc' }), bareRpcDir), 'utf-8')
       const hrpc = fs.readFileSync(await generateEntryPoint(createMockConfig({ transport: 'hrpc' }), hrpcDir), 'utf-8')
 
-      expect(withoutTimestamp(hrpc)).toBe(withoutTimestamp(bareRpc))
-      expect(bareRpc).not.toBe(withoutTimestamp(bareRpc))
+      expect(hrpc).toBe(bareRpc)
+      expect(bareRpc).not.toContain('Generated at')
     })
 
     describe('when the generated entry runs', () => {
