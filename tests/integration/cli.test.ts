@@ -294,7 +294,7 @@ module.exports = {
         const output = runCli('generate')
 
         expect(output).toContain('Package generation failed')
-        expect(output).toContain('does not export createServerProvider, so it cannot serve a bare-stow bundle. Install the RC line of the package: npm install @tetherto/pear-wrk-wdk@github:claudiovb/pear-wrk-wdk#1c72715')
+        expect(output).toContain('does not export createServerProvider, so it cannot serve a bare-stow bundle. Install the RC line of the package: npm install @tetherto/pear-wrk-wdk@github:claudiovb/pear-wrk-wdk#8de889c')
         expect(fs.existsSync(path.join(tempDir, 'wdk-worklet'))).toBe(false)
       })
     })
@@ -430,7 +430,7 @@ module.exports = {
           'bare-stow-runtime',
           'bare-wdk-runtime'
         ])
-        expect(pkg.dependencies['@tetherto/pear-wrk-wdk']).toBe('github:claudiovb/pear-wrk-wdk#1c72715')
+        expect(pkg.dependencies['@tetherto/pear-wrk-wdk']).toBe('github:claudiovb/pear-wrk-wdk#8de889c')
         expect(pkg.dependencies['bare-stow-runtime']).toBe('^0.1.2')
       })
 
