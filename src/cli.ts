@@ -487,7 +487,7 @@ ${preloadStr}  // Folder of the generated package (optional, default shown).
   options: {
     // Hosts to build for. Default: every host of the language
     // targets: ['ios-arm64', 'ios-arm64-simulator'],
-    // 'javascriptcore' (swift). Experimental: 'quickjs' (kotlin)
+    // 'javascriptcore' (swift), 'quickjs' (kotlin)
     // engine: 'v8',
   }
 };

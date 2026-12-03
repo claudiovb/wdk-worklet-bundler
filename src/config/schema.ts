@@ -124,7 +124,7 @@ export const configSchema = {
         engine: {
           type: 'string',
           enum: ['v8', 'javascriptcore', 'quickjs'],
-          description: 'JavaScript engine of the Bare Kit build the app ships. javascriptcore is swift only. quickjs is kotlin only and experimental. Defaults to v8.'
+          description: 'JavaScript engine of the Bare Kit build the app ships. javascriptcore is swift only. quickjs is kotlin only. Defaults to v8.'
         },
         maxFrameSize: { type: 'integer', minimum: 1, description: 'Largest frame the worklet accepts over bare-rpc, in bytes. Defaults to 16 MiB.' },
         maxBufferedBytes: { type: 'integer', minimum: 1, description: 'Most bytes a bare-rpc stream of the worklet may buffer. Defaults to 16 MiB.' },

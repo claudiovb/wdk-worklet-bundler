@@ -187,7 +187,7 @@ module.exports = {
 
 ## Engines
 
-`options.engine` selects the JavaScript engine of the Bare Kit build the app ships. `quickjs` is experimental.
+`options.engine` selects the JavaScript engine of the Bare Kit build the app ships.
 
 | Engine | Language | Notes |
 | --- | --- | --- |
@@ -204,10 +204,13 @@ An app can only include one engine.
 | Bare process on the desktop (`bare-sidecar`), both transports | Runs a full session on every `npm test` of this repository |
 | Swift on macOS, V8 and JavaScriptCore | Runs a full session; checked by hand |
 | Kotlin on the JVM, V8 | Runs a full session; checked by hand |
-| Kotlin module for Android, V8 and QuickJS | Builds (AGP 9.3.0, Kotlin 2.4.20); not run on a device |
-| iOS, Android devices, QuickJS at runtime, suspend and resume | Not run yet |
+| iOS simulator, V8 and JavaScriptCore | The wallet flows of the starter app ([tetherto/wdk-core-swift#27](https://github.com/tetherto/wdk-core-swift/pull/27), [tetherto/wdk-starter-swift#25](https://github.com/tetherto/wdk-starter-swift/pull/25)). JavaScriptCore crashes in 3 of 6 launches on the iOS 26.3.1 simulator runtime, inside the system's JavaScriptCore; clean on 26.5 |
+| iPhone 15 Pro, iOS 27.2.1 | JavaScriptCore: the starter's flows, by hand. V8 needs the Extended Virtual Addressing capability, which only a paid Apple team can enable; not run with it yet |
+| Android emulators, V8 and QuickJS (arm64 API 36 and 37, x86_64 API 29, 35 and 36) | The core's tests against a real worklet and the starter's flows ([tetherto/wdk-core-kotlin#21](https://github.com/tetherto/wdk-core-kotlin/pull/21), [tetherto/wdk-starter-kotlin#21](https://github.com/tetherto/wdk-starter-kotlin/pull/21)) |
+| Android device | Not run yet |
+| Suspend and resume | Not checked on their own; the iPhone run included time in the background |
 
-A full session is: seed from a mnemonic, `initializeWDK`, an address from the EVM and the Bitcoin wallet, `dispose`, terminate with exit code 0.
+A full session is: seed from a mnemonic, `initializeWDK`, an address from the EVM and the Bitcoin wallet, `dispose`, terminate with exit code 0. The iOS and Android rows were run by those pull requests on bare-stow 0.3.9; they are repeated on 0.4.0 before the release.
 
 ---
 
@@ -402,7 +405,7 @@ module.exports = {
     targets: ["android-arm64", "android-x64"],
 
     // JavaScript engine of the Bare Kit build the app ships (default: 'v8').
-    // 'javascriptcore' (swift only). Experimental: 'quickjs' (kotlin only).
+    // 'javascriptcore' (swift only), 'quickjs' (kotlin only).
     engine: "v8",
 
     // Convert ESM to CJS while packing. Default: false with 'v8', true

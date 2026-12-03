@@ -121,8 +121,8 @@ export interface WdkBundleConfig {
      *  import a named export of a CommonJS module. Defaults to false. */
     compress?: boolean
     /** JavaScript engine of the Bare Kit build the app ships:
-     *  'javascriptcore' only with 'swift', 'quickjs' (experimental) only
-     *  with 'kotlin'. An app can only include one engine. Defaults to 'v8'. */
+     *  'javascriptcore' only with 'swift', 'quickjs' only with 'kotlin'.
+     *  An app can only include one engine. Defaults to 'v8'. */
     engine?: 'v8' | 'javascriptcore' | 'quickjs'
     /** Largest frame the worklet accepts over 'bare-rpc', in bytes; a larger
      *  one ends the session. Defaults to 16 MiB. */
