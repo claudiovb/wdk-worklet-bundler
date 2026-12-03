@@ -120,6 +120,7 @@ export const configSchema = {
           description: 'Hosts the package is built for. Defaults to every host bare-stow supports for the language.'
         },
         convertEsmToCjs: { type: 'boolean', description: 'Convert ESM to CJS while packing (for engines without ESM support in Bare, e.g. JSC, QuickJS). Defaults to false with v8 and to true with the other engines.' },
+        compress: { type: 'boolean', description: 'Compress the bundle with bare-stow. Needs convertEsmToCjs. Defaults to false.' },
         engine: {
           type: 'string',
           enum: ['v8', 'javascriptcore', 'quickjs'],
@@ -228,6 +229,21 @@ function rejectRemovedOptions (config: WdkBundleConfig): void {
 }
 
 /**
+ * Whether the bundle gets the post-pack ESM→CJS conversion.
+ *
+ * Single source of truth shared by the bundler step and the entry
+ * generators, so the runtime `.mjs` loader patch emitted into the entry
+ * always matches what was actually done to the bundle.
+ *
+ * Independent of transport and platform. The default follows the engine: off
+ * for V8, which loads ESM, and on for the engines whose Bare port can't (JSC,
+ * QuickJS).
+ */
+export function shouldConvertEsmToCjs (config: WdkBundleConfig): boolean {
+  return config.options?.convertEsmToCjs ?? (config.options?.engine ?? 'v8') !== 'v8'
+}
+
+/**
  * The rules that span several keys: what each language, transport and engine
  * can be combined with. All violations are reported together.
  *
@@ -248,6 +264,9 @@ function rejectInvalidCombinations (config: WdkBundleConfig): void {
   }
   if (options.engine === 'javascriptcore' && options.convertEsmToCjs === false) {
     errors.push("/options/convertEsmToCjs: must not be false with engine 'javascriptcore': one ES module in the bundle aborts the process when the worklet starts.")
+  }
+  if (options.compress === true && !shouldConvertEsmToCjs(config)) {
+    errors.push("/options/compress: needs convertEsmToCjs, which is off by default with engine 'v8': in a compressed bundle an ES module can fail to import a named export of a CommonJS module, and the worklet does not start.")
   }
   for (const limit of ['maxFrameSize', 'maxBufferedBytes'] as const) {
     if (transport === 'hrpc' && options[limit] !== undefined) {

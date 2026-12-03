@@ -409,6 +409,10 @@ module.exports = {
     // with the other engines. 'javascriptcore' refuses false.
     convertEsmToCjs: false,
 
+    // Compress the bundle (default: false). Needs convertEsmToCjs, so with
+    // 'v8' set that to true as well.
+    compress: false,
+
     // Accepted by the config schema but not applied by the bundler yet.
     // Converted modules are always minified; others are packed as they are.
     minify: true,

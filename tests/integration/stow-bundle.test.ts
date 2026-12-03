@@ -321,6 +321,16 @@ describe('stowBundle against the real bare-stow', () => {
       expect(b.id).toBe(a.id)
       expect(readable.id).not.toBe(a.id)
     })
+
+    it('should be compressed by bare-stow only when asked', async () => {
+      // Act
+      const plain = readStowedBundle((await stowBundle(swift({ transport: 'hrpc' }))).bundlePath)
+      const compressed = readStowedBundle((await stowBundle(swift({ transport: 'hrpc', compress: true }))).bundlePath)
+
+      // Assert
+      expect(readBundleFile(plain, '/__server__.cjs')).toBe(standInServerSource('hrpc'))
+      expect(readBundleFile(compressed, '/__server__.cjs')).toBe('exports.attach=()=>null,exports.createdWith=[`hrpc`];')
+    })
   })
 
   describe('the server provider', () => {
@@ -365,7 +375,7 @@ describe('stowBundle against the real bare-stow', () => {
       // Assert
       await expect(act).rejects.toThrow(
         `The @tetherto/pear-wrk-wdk installed in ${ltsDir} does not export createServerProvider, ` +
-        'so it cannot serve a bare-stow bundle. Install the RC line of the package: npm install @tetherto/pear-wrk-wdk@github:claudiovb/pear-wrk-wdk#8de889c'
+        'so it cannot serve a bare-stow bundle. Install the RC line of the package: npm install @tetherto/pear-wrk-wdk@github:claudiovb/pear-wrk-wdk#fd16558'
       )
     })
 

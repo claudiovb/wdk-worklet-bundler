@@ -49,21 +49,6 @@ async function loadConfigFile (filepath: string): Promise<WdkBundleConfig> {
   return loaded.default ?? loaded
 }
 
-/**
- * Whether the bundle gets the post-pack ESM→CJS conversion.
- *
- * Single source of truth shared by the bundler step and the entry
- * generators, so the runtime `.mjs` loader patch emitted into the entry
- * always matches what was actually done to the bundle.
- *
- * Independent of transport and platform. The default follows the engine: off
- * for V8, which loads ESM, and on for the engines whose Bare port can't (JSC,
- * QuickJS).
- */
-export function shouldConvertEsmToCjs (config: WdkBundleConfig): boolean {
-  return config.options?.convertEsmToCjs ?? (config.options?.engine ?? 'v8') !== 'v8'
-}
-
 /** Values given on the command line that replace the config file's. */
 export type ConfigOverrides = Partial<Pick<WdkBundleConfig, 'transport'>> & {
   /**
@@ -130,4 +115,4 @@ export async function loadConfig (configPath?: string, overrides: ConfigOverride
   }
 }
 
-export { validateConfig } from './schema'
+export { validateConfig, shouldConvertEsmToCjs } from './schema'

@@ -247,6 +247,7 @@ export async function generateBundle (
         hosts: config.options?.targets,
         defer: deferredPeers,
         convertEsmToCjs,
+        compress: config.options?.compress,
         clientExtension: options.clientExtension
       })
     } catch (stowError) {

@@ -105,6 +105,12 @@ export interface StowBundleOptions {
   convertEsmToCjs?: boolean
   /** Minify converted sources. Only applies with `convertEsmToCjs`. Defaults to true. */
   minify?: boolean
+  /**
+   * Let bare-stow compress the bundle. Defaults to false: in a compressed
+   * bundle an ES module can fail to import a named export of a CommonJS
+   * module, so only compress a bundle that is converted to CommonJS.
+   */
+  compress?: boolean
 }
 
 export interface StowBundleResult {
@@ -127,7 +133,13 @@ interface ServerProvider {
 /** A bare-stow client provider, as its built-in `bare-rpc` one. */
 interface ClientProvider {
   name: string
-  languages: Record<string, { generate: (context: ClientContext) => Required<ClientAddition> }>
+  languages: Record<string, { generate: (context: StowClientContext) => Required<ClientAddition> }>
+}
+
+/** What bare-stow gives a client provider. */
+interface StowClientContext {
+  role: 'client'
+  languageOptions: Record<string, unknown>
 }
 
 /** The options of bare-stow this module sets. */
@@ -141,6 +153,7 @@ interface StowOptions {
   defer?: string[]
   readModule?: ReadModule
   aliases?: Record<string, string>
+  compress: boolean
 }
 
 type Stow = (
@@ -170,7 +183,7 @@ const stow = require('bare-stow') as Stow
  *   that cannot be converted, naming the file.
  */
 export async function stowBundle (options: StowBundleOptions): Promise<StowBundleResult> {
-  const { entry, out, projectRoot, target, transport, convertEsmToCjs = false, minify = true } = options
+  const { entry, out, projectRoot, target, transport, convertEsmToCjs = false, minify = true, compress = false } = options
   const { name: language, ...languageOptions } = options.language
 
   assertClientExtension(options.clientExtension, transport, language)
@@ -181,6 +194,7 @@ export async function stowBundle (options: StowBundleOptions): Promise<StowBundl
     language,
     languageOptions: defined(languageOptions),
     server: loadServerProvider(projectRoot, transport, options.limits),
+    compress,
     ...(transport === 'bare-rpc' ? { client: bareRpcClient(language, options.clientExtension) } : {}),
     ...(options.engine !== undefined ? { targetOptions: { engine: options.engine } } : {}),
     ...defined({ hosts: options.hosts, defer: options.defer }),
@@ -249,10 +263,8 @@ function bareRpcClient (language: StowLanguage['name'], extension?: ClientExtens
 
   if (addition === undefined) return 'bare-rpc'
 
-  // bare-stow does not export its bare-rpc client generator, so it is loaded by
-  // file from the installed package, which is pinned to an exact version.
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const builtIn = require(path.join(path.dirname(require.resolve('bare-stow/package')), 'lib/rpc/bare-rpc.js')) as ClientProvider
+  const builtIn = require('bare-stow/rpc/bare-rpc') as ClientProvider
 
   return {
     name: builtIn.name,
@@ -261,7 +273,8 @@ function bareRpcClient (language: StowLanguage['name'], extension?: ClientExtens
       [language]: {
         generate (context) {
           const client = builtIn.languages[language].generate(context)
-          const added = addition.generate(context)
+          // Extensions keep receiving the options of the language as `options`.
+          const added = addition.generate({ role: context.role, options: context.languageOptions })
 
           return {
             source: client.source + added.source,

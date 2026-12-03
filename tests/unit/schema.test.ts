@@ -418,6 +418,20 @@ describe('Config Schema Validation', () => {
 
         expect(() => validateConfig(config)).not.toThrow()
       })
+
+      it('should fail if compress is true while the bundle is not converted to CommonJS', () => {
+        const config = { ...REQUIRED, networks, options: { engine: 'v8', compress: true } }
+
+        expect(() => validateConfig(config)).toThrow(
+          "Invalid configuration:\n  - /options/compress: needs convertEsmToCjs, which is off by default with engine 'v8': in a compressed bundle an ES module can fail to import a named export of a CommonJS module, and the worklet does not start."
+        )
+      })
+
+      it('should validate compress with v8 when convertEsmToCjs is on', () => {
+        const config = { ...REQUIRED, networks, options: { engine: 'v8', convertEsmToCjs: true, compress: true } }
+
+        expect(() => validateConfig(config)).not.toThrow()
+      })
     })
 
     describe.each(['maxFrameSize', 'maxBufferedBytes'])('options.%s', (limit) => {

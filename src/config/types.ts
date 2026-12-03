@@ -116,6 +116,10 @@ export interface WdkBundleConfig {
      *  Defaults to false with 'v8' and to true with the other engines;
      *  'javascriptcore' refuses false. */
     convertEsmToCjs?: boolean
+    /** Compress the bundle with bare-stow. Needs convertEsmToCjs, so with
+     *  'v8' set that too: in a compressed bundle an ES module can fail to
+     *  import a named export of a CommonJS module. Defaults to false. */
+    compress?: boolean
     /** JavaScript engine of the Bare Kit build the app ships:
      *  'javascriptcore' only with 'swift', 'quickjs' (experimental) only
      *  with 'kotlin'. An app can only include one engine. Defaults to 'v8'. */
