@@ -60,7 +60,7 @@
     "bare-sidecar": "0.5.17",
     "bare-stow-host": "0.2.0",
     "bare-stow-runtime": "0.1.2",
-    "bare-wdk-runtime": "3.0.1",
+    "bare-wdk-runtime": "3.0.2",
     "eslint": "10.5.0",
     "jest": "29.7.0",
     "ts-jest": "29.2.5",
