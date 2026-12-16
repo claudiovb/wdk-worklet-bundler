@@ -281,7 +281,7 @@ wdk-worklet-bundler clean [-y]
 
 ## Runtime: `bare-wdk-runtime` and the override
 
-The worklet runs on `bare-wdk-runtime`, as do the published WDK packages, apart from `@tetherto/wdk-wallet-spark` and `@tetherto/wdk-wallet-evm-erc-4337`, which still import `bare-node-runtime`. It does not run on the JavaScriptCore and QuickJS engines, so until those two move, an npm override redirects the old name:
+The worklet runs on `bare-wdk-runtime`, as do the published WDK packages, apart from `@tetherto/wdk-wallet-multisig-squads`, which still imports `bare-node-runtime`. It does not run on the JavaScriptCore and QuickJS engines, so until that package moves, an npm override redirects the old name:
 
 ```json
 {

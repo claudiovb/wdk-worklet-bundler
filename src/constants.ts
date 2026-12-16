@@ -21,8 +21,7 @@ export const JSONRPC_TRANSPORT_REMOVED =
 
 // What `--install` asks npm for, for the packages whose name alone would
 // bring a version this line cannot use.
-// RELEASE BLOCKER: the RC line of pear-wrk-wdk is not published yet, so it uses the gh pr that's open for now
-export const PEAR_WRK_WDK_INSTALL_SPEC = '@tetherto/pear-wrk-wdk@github:claudiovb/pear-wrk-wdk#fd16558'
+export const PEAR_WRK_WDK_INSTALL_SPEC = '@tetherto/pear-wrk-wdk@^1.0.0-rc.0'
 export const INSTALL_SPECS: Record<string, string> = {
   '@tetherto/pear-wrk-wdk': PEAR_WRK_WDK_INSTALL_SPEC,
   // The line of the runtime that pairs with the pinned bare-stow.

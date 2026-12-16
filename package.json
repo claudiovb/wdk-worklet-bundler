@@ -47,7 +47,7 @@
     "esbuild": "0.28.1"
   },
   "devDependencies": {
-    "@tetherto/pear-wrk-wdk": "github:claudiovb/pear-wrk-wdk#fd16558",
+    "@tetherto/pear-wrk-wdk": "1.0.0-rc.0",
     "@tetherto/wdk": "1.0.0-beta.24",
     "@tetherto/wdk-wallet-btc": "1.0.0-beta.19",
     "@tetherto/wdk-wallet-evm": "1.0.0-beta.29",

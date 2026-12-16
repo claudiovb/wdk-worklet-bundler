@@ -294,7 +294,7 @@ module.exports = {
         const output = runCli('generate')
 
         expect(output).toContain('Package generation failed')
-        expect(output).toContain('does not export createServerProvider, so it cannot serve a bare-stow bundle. Install the RC line of the package: npm install @tetherto/pear-wrk-wdk@github:claudiovb/pear-wrk-wdk#fd16558')
+        expect(output).toContain('does not export createServerProvider, so it cannot serve a bare-stow bundle. Install the RC line of the package: npm install @tetherto/pear-wrk-wdk@^1.0.0-rc.0')
         expect(fs.existsSync(path.join(tempDir, 'wdk-worklet'))).toBe(false)
       })
     })
@@ -430,14 +430,15 @@ module.exports = {
           'bare-stow-runtime',
           'bare-wdk-runtime'
         ])
-        expect(pkg.dependencies['@tetherto/pear-wrk-wdk']).toBe('github:claudiovb/pear-wrk-wdk#fd16558')
-        expect(pkg.dependencies['bare-stow-runtime']).toBe('^0.1.2')
+        // npm saves the version it resolved, which moves with each publish: check the line instead.
+        expect(installedVersion('@tetherto/pear-wrk-wdk')).toMatch(/^1\.0\.0-rc\.\d+$/)
+        expect(installedVersion('bare-stow-runtime')).toMatch(/^0\.1\.\d+$/)
       })
 
       it('should write the Swift package from what it installed, with the wallets on bare-wdk-runtime', () => {
         const packageDir = path.join(projectDir, 'wdk-worklet')
         const bundle = readStowedBundle(path.join(packageDir, 'Sources/WdkWorklet/index.bundle'))
-        const redirectedRuntime = JSON.parse(readBundleFile(bundle, '/node_modules/bare-node-runtime/package.json')) as { name: string }
+        const runtime = JSON.parse(readBundleFile(bundle, '/node_modules/bare-wdk-runtime/package.json')) as { name: string }
 
         expect(installOutput).toContain('Package generated successfully')
         expect(installOutput).not.toContain('bare-node-runtime is installed')
@@ -452,7 +453,8 @@ module.exports = {
         expect([...bundle.keys()]).toContain('/.wdk/wdk-worklet.generated.js')
         expect([...bundle.keys()]).toContain('/node_modules/@tetherto/pear-wrk-wdk/worklet.js')
         expect([...bundle.keys()]).toContain('/node_modules/@tetherto/wdk-wallet-evm-erc-4337/package.json')
-        expect(redirectedRuntime.name).toBe('bare-wdk-runtime')
+        expect(runtime.name).toBe('bare-wdk-runtime')
+        expect([...bundle.keys()].filter((key) => key.startsWith('/node_modules/bare-node-runtime/'))).toEqual([])
       })
 
       it('should write the Kotlin module from the same install', () => {
